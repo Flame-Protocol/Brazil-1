@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLAME Protocol — Turnkey Sovereign Settlement Layer — Brazil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fdfaf4;--bg-s:#f3f0e8;--bg-c:#ffffff;
+  --navy:#0d2040;--gold:#8a6e18;--gold-l:#b8952a;--gold-m:#6a5412;--gold-pale:#faf5e4;
+  --text:#1a160c;--text-s:#3d3520;--text-m:#7a6a4a;
+  --green:#0f5132;--green-bg:#e8f5ee;--green-bdr:rgba(15,81,50,.3);
+  --amber:#7a4a00;--amber-bg:#fef9f0;
+  --red:#7a1010;
+  --bdr:rgba(138,110,24,.18);--bdr-s:rgba(138,110,24,.35);
+  --ff-d:'Cormorant Garamond',Georgia,serif;
+  --ff-b:'Crimson Pro',Georgia,serif;
+  --ff-m:'Courier New',monospace
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-b);font-size:16px;line-height:1.8;font-weight:300}
+
+/* NAV */
+.nav{background:var(--navy);padding:.6rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(184,149,42,.25)}
+.nav-brand{font-family:var(--ff-d);font-size:13px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,232,216,.85)}
+.nav-right{display:flex;align-items:center;gap:.35rem}
+.lb{background:transparent;color:rgba(237,232,216,.5);border:.5px solid rgba(237,232,216,.22);font-family:var(--ff-b);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:.22rem .62rem;cursor:pointer;transition:all .18s}
+.lb.on{background:rgba(237,232,216,.1);color:#ede8d8;border-color:rgba(237,232,216,.45)}
+.lb:hover:not(.on){color:#ede8d8;border-color:rgba(237,232,216,.38)}
+
+/* HERO */
+.hero{background:var(--navy);padding:5rem 3rem 4.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(184,149,42,.04) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(184,149,42,.04) 60px);pointer-events:none}
+.hero-in{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.hero-rule{width:36px;height:2px;background:var(--gold-l);margin-bottom:1.5rem}
+.hero-eyebrow{font-family:var(--ff-m);font-size:9.5px;color:rgba(184,149,42,.65);letter-spacing:.22em;text-transform:uppercase;margin-bottom:.65rem}
+.hero-title{font-family:var(--ff-d);font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:300;color:#ede8d8;line-height:1.05;margin-bottom:.6rem}
+.hero-title em{color:var(--gold-l);font-style:italic}
+.hero-sub{font-family:var(--ff-d);font-size:clamp(1rem,2.2vw,1.5rem);font-weight:300;color:rgba(237,232,216,.6);font-style:italic;margin-bottom:2.5rem;max-width:700px;line-height:1.5}
+.hero-thesis{background:rgba(184,149,42,.08);border:.5px solid rgba(184,149,42,.22);border-left:3px solid var(--gold-l);padding:1.25rem 1.5rem;max-width:760px;margin-bottom:2.5rem}
+.ht-label{font-family:var(--ff-m);font-size:9px;color:rgba(184,149,42,.6);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
+.ht-text{font-size:16px;color:rgba(237,232,216,.85);line-height:1.72;font-weight:300}
+.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap}
+.hm-item{font-family:var(--ff-m);font-size:9.5px;color:rgba(184,149,42,.55);letter-spacing:.1em}
+
+/* WRAP */
+.wrap{max-width:960px;margin:0 auto;padding:0 3rem}
+
+/* SECTION */
+.sec{padding:3.5rem 0;border-bottom:.5px solid var(--bdr)}
+.sec:last-of-type{border-bottom:none}
+.sec-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem}
+.sec-tag{font-family:var(--ff-m);font-size:9.5px;color:var(--gold);background:var(--gold-pale);border:.5px solid var(--bdr-s);padding:.18rem .62rem;letter-spacing:.12em}
+.sec-cat{font-family:var(--ff-m);font-size:9px;color:var(--text-m);letter-spacing:.16em;text-transform:uppercase}
+.sec-title{font-family:var(--ff-d);font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:400;color:var(--navy);line-height:1.15;margin-bottom:.75rem}
+.sec-lead{font-size:15.5px;color:var(--text-s);line-height:1.82;max-width:780px;padding-bottom:1.75rem;border-bottom:.5px solid var(--bdr);margin-bottom:2rem}
+
+/* JOURNEY CARDS — what was attempted */
+.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:.5px solid var(--bdr-s);margin:1.5rem 0}
+.jc{background:var(--bg-c);padding:1.25rem 1.4rem;border:.5px solid var(--bdr)}
+.jc-label{font-family:var(--ff-m);font-size:9px;color:var(--text-m);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35rem}
+.jc-title{font-family:var(--ff-d);font-size:1.15rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;line-height:1.2}
+.jc-text{font-size:14px;color:var(--text-s);line-height:1.68;margin-bottom:.65rem}
+.jc-outcome{font-size:12.5px;padding:.4rem .7rem;margin-top:.4rem;border-left:2px solid}
+.jc-outcome.incomplete{background:var(--amber-bg);border-color:#d4942a;color:var(--amber)}
+.jc-outcome.domestic{background:#f0f4ff;border-color:#4a6eb8;color:#2a4080}
+.jc-outcome.blocked{background:#fff0f0;border-color:#d04040;color:var(--red)}
+
+/* COMPARISON TABLE */
+.comp-wrap{overflow-x:auto;margin:1.5rem 0}
+.comp-table{width:100%;border-collapse:collapse;font-size:14px}
+.comp-table th{background:var(--bg-s);font-family:var(--ff-m);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:.6rem 1rem;text-align:left;border-bottom:.5px solid var(--bdr-s);color:var(--text-m)}
+.comp-table th.our{background:var(--navy);color:rgba(237,232,216,.8)}
+.comp-table td{padding:.6rem 1rem;border-bottom:.5px solid var(--bdr);vertical-align:top;line-height:1.55}
+.comp-table tr:hover td{background:rgba(138,110,24,.03)}
+.comp-table td:first-child{font-weight:500;color:var(--navy);font-size:13.5px}
+.comp-table td.na{color:#9a8060;font-size:13px}
+.comp-table td.partial{color:#7a5800;font-size:13px}
+.comp-table td.delivered{color:var(--green);font-size:13px;font-weight:400}
+.status-x{color:#c04040;font-weight:600}
+.status-w{color:#c07800;font-weight:600}
+.status-c{color:var(--green);font-weight:600}
+
+/* LAYERS */
+.layer{border:.5px solid var(--bdr-s);margin-bottom:1.25rem;overflow:hidden}
+.layer-head{background:var(--bg-s);border-bottom:.5px solid var(--bdr);padding:.85rem 1.25rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem}
+.ln{background:var(--navy);color:#f0e8cc;font-family:var(--ff-d);font-size:1.1rem;font-weight:300;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.layer-title{font-family:var(--ff-d);font-size:1.1rem;font-weight:500;color:var(--navy);line-height:1.2}
+.layer-sub{font-family:var(--ff-m);font-size:9.5px;color:var(--text-m);letter-spacing:.1em;margin-top:.1rem}
+.layer-badge{font-family:var(--ff-m);font-size:8.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .55rem;white-space:nowrap;background:var(--green-bg);color:var(--green);border:.5px solid var(--green-bdr)}
+.layer-body{padding:1.1rem 1.25rem}
+.layer-desc{font-size:15px;color:var(--text-s);line-height:1.78;margin-bottom:1rem}
+
+/* COMPONENT ROWS */
+.comp-rows{border:.5px solid var(--bdr-s);margin:.75rem 0}
+.cr{display:grid;grid-template-columns:220px 1fr;border-bottom:.5px solid var(--bdr)}
+.cr:last-child{border-bottom:none}
+.cr:nth-child(even){background:var(--bg-s)}
+.cr-key{padding:.7rem 1rem;font-family:var(--ff-m);font-size:11.5px;color:var(--navy);border-right:.5px solid var(--bdr);font-weight:500;display:flex;align-items:flex-start}
+.cr-val{padding:.7rem 1rem;font-size:14px;color:var(--text-s);line-height:1.65}
+.cr-val code{font-family:var(--ff-m);font-size:11.5px;background:rgba(13,32,64,.05);padding:.1rem .35rem;border-radius:2px;color:var(--navy)}
+
+/* BENEFIT BOX */
+.benefit{background:var(--green-bg);border:.5px solid var(--green-bdr);border-left:3px solid var(--green);padding:.9rem 1.1rem;margin:.75rem 0}
+.b-label{font-family:var(--ff-m);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:.3rem}
+.b-text{font-size:14.5px;color:var(--text-s);line-height:1.7}
+
+/* API STEPS */
+.api-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;border:.5px solid var(--bdr-s);margin:1.25rem 0}
+.api-step{background:var(--bg-c);padding:1.1rem 1.25rem;border:.5px solid var(--bdr);text-align:center}
+.as-num{font-family:var(--ff-d);font-size:2.8rem;font-weight:300;color:var(--gold-l);line-height:1;margin-bottom:.35rem}
+.as-title{font-family:var(--ff-d);font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.3rem}
+.as-text{font-size:12.5px;color:var(--text-s);line-height:1.6}
+
+/* TIMELINE */
+.timeline-horiz{display:flex;gap:0;border:.5px solid var(--bdr-s);margin:1.5rem 0;flex-wrap:wrap}
+.th-item{flex:1;min-width:200px;padding:1.1rem 1.25rem;border-right:.5px solid var(--bdr);position:relative}
+.th-item:last-child{border-right:none}
+.th-item.urgent{background:var(--gold-pale);border-top:3px solid var(--gold-l)}
+.th-date{font-family:var(--ff-m);font-size:11px;color:var(--gold);font-weight:500;margin-bottom:.3rem}
+.th-item.urgent .th-date{color:var(--gold-m);font-weight:600}
+.th-title{font-family:var(--ff-d);font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.25rem;line-height:1.2}
+.th-text{font-size:13px;color:var(--text-s);line-height:1.6}
+
+/* CLOSING */
+.closing{background:var(--navy);padding:4rem 3rem;margin-top:0;position:relative;overflow:hidden}
+.closing::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 29px,rgba(184,149,42,.03) 30px);pointer-events:none}
+.closing-in{max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.cl-rule{width:30px;height:1.5px;background:var(--gold-l);margin:0 auto 1.25rem}
+.cl-label{font-family:var(--ff-m);font-size:9px;color:rgba(184,149,42,.5);letter-spacing:.24em;text-transform:uppercase;margin-bottom:.65rem}
+.cl-text{font-family:var(--ff-d);font-size:clamp(1.15rem,2.8vw,1.7rem);font-weight:300;color:rgba(237,232,216,.9);line-height:1.6;font-style:italic;margin-bottom:1.5rem}
+.cl-text strong{color:var(--gold-l);font-style:normal}
+.cl-sub{font-size:14px;color:rgba(237,232,216,.5);line-height:1.75;max-width:600px;margin:0 auto}
+
+/* GOLD DIVIDER */
+.gold-div{max-width:960px;margin:0 auto;padding:0 3rem}
+.gold-div-line{height:.5px;background:linear-gradient(to right,transparent,var(--gold-l),transparent);opacity:.4}
+
+/* FOOTER */
+footer{background:var(--bg-s);border-top:1.5px solid var(--gold-l);padding:1.5rem 3rem;text-align:center;font-size:11.5px;color:var(--text-m)}
+footer strong{color:var(--navy)}
+
+@media(max-width:640px){
+  .nav,.hero,.wrap,.closing,.toc{padding-left:1.25rem;padding-right:1.25rem}
+  .cr{grid-template-columns:1fr}
+  .cr-key{border-right:none;border-bottom:.5px solid var(--bdr)}
+  .comp-table{font-size:12px}
+  .comp-table td,th{padding:.45rem .65rem}
+}
+@media print{
+  .nav{display:none}
+  .hero{background:#fff!important;border-bottom:2px solid var(--gold-l)}
+  .hero *{color:var(--navy)!important}
+  .hero-thesis{background:var(--bg-s)!important}
+  .closing{background:#fff!important;border:2px solid var(--gold-l)}
+  .closing *{color:var(--navy)!important}
+  body{font-size:10.5pt}
+  .sec{break-inside:avoid}
+  .layer{break-inside:avoid}
+  @page{margin:2cm;@bottom-right{content:"Page " counter(page);font-size:7pt;color:#888}}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">FLAME Protocol — Brazil</div>
+  <div class="nav-right">
+    <button class="lb on" onclick="setLang('en')">EN</button>
+    <button class="lb" onclick="setLang('pt')">PT</button>
+    <button class="lb" onclick="setLang('es')">ES</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="hero-rule"></div>
+    <div class="hero-eyebrow" data-en="GB Dynamics, Inc. · Equisource Group, LLC · For BCB Technical Leadership" data-pt="GB Dynamics, Inc. · Equisource Group, LLC · Para Liderança Técnica do BCB" data-es="GB Dynamics, Inc. · Equisource Group, LLC · Para Liderazgo Técnico del BCB">GB Dynamics, Inc. · Equisource Group, LLC · For BCB Technical Leadership</div>
+    <h1 class="hero-title" data-en="The Infrastructure<br>Brazil Set Out<br>to Build — <em>Is Already Live</em>" data-pt="A Infraestrutura<br>que o Brasil Buscou<br>Construir — <em>Já Está Viva</em>" data-es="La Infraestructura<br>que Brasil Buscó<br>Construir — <em>Ya Está Viva</em>">The Infrastructure<br>Brazil Set Out<br>to Build — <em>Is Already Live</em></h1>
+    <p class="hero-sub" data-en="FLAME Protocol delivers the turnkey sovereign settlement layer that Drex, PIX, and every other attempt left incomplete. No new build required. Integration takes days." data-pt="O FLAME Protocol entrega a camada de liquidação soberana pronta para uso que o Drex, o PIX e todas as outras tentativas deixaram incompletas. Nenhuma nova construção necessária. A integração leva dias." data-es="FLAME Protocol entrega la capa de liquidación soberana llave en mano que Drex, PIX y todos los demás intentos dejaron incompletos. No se requiere nueva construcción. La integración toma días.">FLAME Protocol delivers the turnkey sovereign settlement layer that Drex, PIX, and every other attempt left incomplete. No new build required. Integration takes days.</p>
+    <div class="hero-thesis">
+      <div class="ht-label" data-en="The Core Insight" data-pt="O Insight Central" data-es="El Insight Central">The Core Insight</div>
+      <p class="ht-text" data-en="Brazil identified the right objectives years ago: private, scalable, programmable settlement with legal finality, Basel III compliance, and cross-border reach. The vision was correct. What was missing was a completed execution layer. FLAME Protocol is that layer — already deployed on Ethereum Mainnet, already legally perfected, already funded, and ready to integrate via API." data-pt="O Brasil identificou os objetivos certos há anos: liquidação privada, escalável e programável com finalidade jurídica, conformidade com Basileia III e alcance transfronteiriço. A visão estava correta. O que faltava era uma camada de execução completa. O FLAME Protocol é essa camada — já implantada na Ethereum Mainnet, já juridicamente perfeiçoada, já financiada e pronta para integração via API." data-es="Brasil identificó los objetivos correctos hace años: liquidación privada, escalable y programable con finalidad jurídica, cumplimiento de Basilea III y alcance transfronterizo. La visión era correcta. Lo que faltaba era una capa de ejecución completa. FLAME Protocol es esa capa — ya desplegada en Ethereum Mainnet, ya jurídicamente perfeccionada, ya financiada y lista para integrar vía API.">Brazil identified the right objectives years ago: private, scalable, programmable settlement with legal finality, Basel III compliance, and cross-border reach. The vision was correct. What was missing was a completed execution layer. FLAME Protocol is that layer — already deployed on Ethereum Mainnet, already legally perfected, already funded, and ready to integrate via API.</p>
+    </div>
+    <div class="hero-meta">
+      <span class="hm-item" data-en="ETR Genesis: October 15, 2025" data-pt="Gênese ETR: 15 de outubro de 2025" data-es="Génesis ETR: 15 de octubre de 2025">ETR Genesis: October 15, 2025</span>
+      <span class="hm-item">·</span>
+      <span class="hm-item" data-en="NY Operative: June 3, 2026" data-pt="Operacional NY: 3 de junho de 2026" data-es="Operativo NY: 3 de junio de 2026">NY Operative: June 3, 2026</span>
+      <span class="hm-item">·</span>
+      <span class="hm-item" data-en="Total Position: $41.73 Trillion USD" data-pt="Posição Total: $41,73 Trilhões USD" data-es="Posición Total: $41,73 Billones USD">Total Position: $41.73 Trillion USD</span>
+      <span class="hm-item">·</span>
+      <span class="hm-item" data-en="Integration: Days" data-pt="Integração: Dias" data-es="Integración: Días">Integration: Days</span>
+    </div>
+  </div>
+</div>
+
+<div class="gold-div" style="margin:0 auto"><div class="gold-div-line"></div></div>
+
+<!-- SECTION 1 — WHAT BRAZIL BUILT -->
+<div class="sec" id="s1">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-tag">§ 1</span><span class="sec-cat" data-en="Context" data-pt="Contexto" data-es="Contexto">Context</span></div>
+  <h2 class="sec-title" data-en="What Brazil Built — And Where Each Initiative Encountered Its Limits" data-pt="O Que o Brasil Construiu — E Onde Cada Iniciativa Encontrou Seus Limites" data-es="Lo Que Brasil Construyó — Y Dónde Cada Iniciativa Encontró Sus Límites">What Brazil Built — And Where Each Initiative Encountered Its Limits</h2>
+  <p class="sec-lead" data-en="Brazil's digital finance initiatives represent some of the most ambitious central bank innovation programs in the G20. Each addressed a real and significant need. Each also encountered structural limitations that could not be resolved from within the existing framework. Understanding these limits is the starting point for understanding what FLAME Protocol provides." data-pt="As iniciativas de finanças digitais do Brasil representam alguns dos programas de inovação de bancos centrais mais ambiciosos do G20. Cada um abordou uma necessidade real e significativa. Cada um também encontrou limitações estruturais que não podiam ser resolvidas a partir do quadro existente. Compreender esses limites é o ponto de partida para entender o que o FLAME Protocol oferece." data-es="Las iniciativas de finanzas digitales de Brasil representan algunos de los programas de innovación de bancos centrales más ambiciosos del G20. Cada uno abordó una necesidad real y significativa. Cada uno también encontró limitaciones estructurales que no podían resolverse desde el marco existente. Comprender estos límites es el punto de partida para entender qué ofrece FLAME Protocol.">Brazil's digital finance initiatives represent some of the most ambitious central bank innovation programs in the G20. Each addressed a real and significant need. Each also encountered structural limitations that could not be resolved from within the existing framework. Understanding these limits is the starting point for understanding what FLAME Protocol provides.</p>
+
+  <div class="journey-grid">
+    <div class="jc">
+      <div class="jc-label">2021–2025</div>
+      <div class="jc-title">Drex — CBDC Program</div>
+      <p class="jc-text" data-en="Brazil's CBDC initiative was among the most technically ambitious in the world. The program explored transaction privacy through Rayls, Anonymous Zether, and Starlight protocols, tested programmability through tokenized assets, and ran a comprehensive pilot with major Brazilian banks. The BCB's technical teams engaged seriously with the hardest problems in programmable money." data-pt="A iniciativa CBDC do Brasil estava entre as mais tecnicamente ambiciosas do mundo. O programa explorou a privacidade de transações por meio dos protocolos Rayls, Anonymous Zether e Starlight, testou a programabilidade por meio de ativos tokenizados e realizou um piloto abrangente com os principais bancos brasileiros. As equipes técnicas do BCB se engajaram seriamente com os problemas mais difíceis do dinheiro programável." data-es="La iniciativa CBDC de Brasil estuvo entre las más técnicamente ambiciosas del mundo. El programa exploró la privacidad de transacciones a través de los protocolos Rayls, Anonymous Zether y Starlight, probó la programabilidad a través de activos tokenizados y ejecutó un piloto completo con los principales bancos brasileños. Los equipos técnicos del BCB se enfrentaron seriamente a los problemas más difíciles del dinero programable.">Brazil's CBDC initiative was among the most technically ambitious in the world. The program explored transaction privacy through Rayls, Anonymous Zether, and Starlight protocols, tested programmability through tokenized assets, and ran a comprehensive pilot with major Brazilian banks. The BCB's technical teams engaged seriously with the hardest problems in programmable money.</p>
+      <div class="jc-outcome incomplete" data-en="Structural limit reached: privacy, scalability, and legal finality could not be reconciled on Hyperledger Besu at national scale. Program paused November 2025." data-pt="Limite estrutural atingido: privacidade, escalabilidade e finalidade jurídica não puderam ser conciliadas no Hyperledger Besu em escala nacional. Programa pausado em novembro de 2025." data-es="Límite estructural alcanzado: la privacidad, la escalabilidad y la finalidad jurídica no pudieron conciliarse en Hyperledger Besu a escala nacional. Programa pausado en noviembre de 2025.">Structural limit reached: privacy, scalability, and legal finality could not be reconciled on Hyperledger Besu at national scale. Program paused November 2025.</div>
+    </div>
+    <div class="jc">
+      <div class="jc-label">2020–Present</div>
+      <div class="jc-title">PIX — Instant Payments</div>
+      <p class="jc-text" data-en="PIX succeeded comprehensively as a domestic instant payment system — one of the most successful in the world. With over 150 million users and trillions of reais in volume, PIX solved the domestic real-time settlement problem definitively. The system demonstrated that Brazil can execute at scale when the technical parameters are well-defined." data-pt="O PIX foi bem-sucedido de forma abrangente como um sistema de pagamento instantâneo doméstico — um dos mais bem-sucedidos do mundo. Com mais de 150 milhões de usuários e trilhões de reais em volume, o PIX resolveu definitivamente o problema de liquidação doméstica em tempo real. O sistema demonstrou que o Brasil pode executar em escala quando os parâmetros técnicos são bem definidos." data-es="PIX tuvo un éxito integral como sistema de pago instantáneo doméstico — uno de los más exitosos del mundo. Con más de 150 millones de usuarios y billones de reales en volumen, PIX resolvió definitivamente el problema de liquidación doméstica en tiempo real. El sistema demostró que Brasil puede ejecutar a escala cuando los parámetros técnicos están bien definidos.">PIX succeeded comprehensively as a domestic instant payment system — one of the most successful in the world. With over 150 million users and trillions of reais in volume, PIX solved the domestic real-time settlement problem definitively. The system demonstrated that Brazil can execute at scale when the technical parameters are well-defined.</p>
+      <div class="jc-outcome domestic" data-en="Architectural limit: PIX was designed for domestic settlement. Cross-border, large-value, and legally-final international transfers are outside its scope by design." data-pt="Limite arquitetural: o PIX foi projetado para liquidação doméstica. Transferências internacionais transfronteiriças, de grande valor e com finalidade jurídica estão fora do seu escopo por design." data-es="Límite arquitectónico: PIX fue diseñado para liquidación doméstica. Las transferencias internacionales transfronterizas, de gran valor y con finalidad jurídica están fuera de su alcance por diseño.">Architectural limit: PIX was designed for domestic settlement. Cross-border, large-value, and legally-final international transfers are outside its scope by design.</div>
+    </div>
+    <div class="jc">
+      <div class="jc-label">April 30, 2026</div>
+      <div class="jc-title">Resolution 561 — Regulatory Clarity</div>
+      <p class="jc-text" data-en="Resolution 561 is not a failure — it is a sophisticated regulatory decision. By prohibiting stablecoin settlement for regulated eFX, Brazil drew a clear legal boundary that protects the integrity of its foreign exchange framework and insulates the financial system from unregulated crypto volatility. It is precisely the kind of regulatory clarity that institutional counterparties require." data-pt="A Resolução 561 não é um fracasso — é uma decisão regulatória sofisticada. Ao proibir a liquidação com stablecoin para eFX regulamentado, o Brasil traçou um limite jurídico claro que protege a integridade do seu quadro de câmbio e isola o sistema financeiro da volatilidade cripto não regulamentada. É precisamente o tipo de clareza regulatória que as contrapartes institucionais exigem." data-es="La Resolución 561 no es un fracaso — es una decisión regulatoria sofisticada. Al prohibir la liquidación con stablecoins para eFX regulado, Brasil trazó un límite jurídico claro que protege la integridad de su marco de divisas y aísla el sistema financiero de la volatilidad cripto no regulada. Es precisamente el tipo de claridad regulatoria que las contrapartes institucionales requieren.">Resolution 561 is not a failure — it is a sophisticated regulatory decision. By prohibiting stablecoin settlement for regulated eFX, Brazil drew a clear legal boundary that protects the integrity of its foreign exchange framework and insulates the financial system from unregulated crypto volatility. It is precisely the kind of regulatory clarity that institutional counterparties require.</p>
+      <div class="jc-outcome blocked" data-en="Consequence: every wire-to-stablecoin settlement path is now illegal for regulated counterparties. The only compliant path for sovereign asset transfer is the direct CER vault-to-vault transfer — which FLAME Protocol provides." data-pt="Consequência: todo caminho de liquidação de transferência bancária para stablecoin é agora ilegal para contrapartes regulamentadas. O único caminho compatível para transferência de ativos soberanos é a transferência direta de cofre a cofre de CER — que o FLAME Protocol oferece." data-es="Consecuencia: todo camino de liquidación de transferencia bancaria a stablecoin es ahora ilegal para contrapartes reguladas. El único camino compatible para la transferencia de activos soberanos es la transferencia directa de bóveda a bóveda de CER — que FLAME Protocol proporciona.">Consequence: every wire-to-stablecoin settlement path is now illegal for regulated counterparties. The only compliant path for sovereign asset transfer is the direct CER vault-to-vault transfer — which FLAME Protocol provides.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="gold-div"><div class="gold-div-line"></div></div>
+
+<!-- SECTION 2 — THE COMPARISON -->
+<div class="sec" id="s2">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-tag">§ 2</span><span class="sec-cat" data-en="Comparison" data-pt="Comparação" data-es="Comparación">Comparison</span></div>
+  <h2 class="sec-title" data-en="Requirement by Requirement — What Each System Delivers" data-pt="Requisito por Requisito — O Que Cada Sistema Entrega" data-es="Requisito por Requisito — Lo Que Cada Sistema Entrega">Requirement by Requirement — What Each System Delivers</h2>
+  <p class="sec-lead" data-en="The requirements below are not arbitrary — they are the exact objectives the BCB articulated in its own design documents for Drex and the broader digital finance strategy. Each row shows where each system stands against those objectives." data-pt="Os requisitos abaixo não são arbitrários — são os objetivos exatos que o BCB articulou em seus próprios documentos de design para o Drex e a estratégia mais ampla de finanças digitais. Cada linha mostra onde cada sistema está em relação a esses objetivos." data-es="Los requisitos a continuación no son arbitrarios — son los objetivos exactos que el BCB articuló en sus propios documentos de diseño para Drex y la estrategia más amplia de finanzas digitales. Cada fila muestra dónde se encuentra cada sistema frente a esos objetivos.">The requirements below are not arbitrary — they are the exact objectives the BCB articulated in its own design documents for Drex and the broader digital finance strategy. Each row shows where each system stands against those objectives.</p>
+
+  <div class="comp-wrap">
+    <table class="comp-table">
+      <thead><tr>
+        <th data-en="Requirement" data-pt="Requisito" data-es="Requisito">Requirement</th>
+        <th data-en="Drex" data-pt="Drex" data-es="Drex">Drex</th>
+        <th data-en="PIX" data-pt="PIX" data-es="PIX">PIX</th>
+        <th class="our" data-en="FLAME Protocol (Live)" data-pt="FLAME Protocol (Ao Vivo)" data-es="FLAME Protocol (En Vivo)">FLAME Protocol (Live)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td data-en="Transaction privacy at scale" data-pt="Privacidade de transações em escala" data-es="Privacidad de transacciones a escala">Transaction privacy at scale</td><td class="na"><span class="status-x">✗</span> <span data-en="No solution found" data-pt="Nenhuma solução encontrada" data-es="Sin solución encontrada">No solution found</span></td><td class="na"><span class="status-x">✗</span> <span data-en="No" data-pt="Não" data-es="No">No</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="Deterministic wallets + P.Verify atomic proof system" data-pt="Carteiras determinísticas + sistema de prova atômica P.Verify" data-es="Billeteras determinísticas + sistema de prueba atómica P.Verify">Deterministic wallets + P.Verify atomic proof system</span></td></tr>
+        <tr><td data-en="Scalability to national / international volume" data-pt="Escalabilidade para volume nacional / internacional" data-es="Escalabilidad a volumen nacional / internacional">Scalability to national / international volume</td><td class="na"><span class="status-x">✗</span> <span data-en="Hyperledger Besu could not scale" data-pt="Hyperledger Besu não conseguiu escalar" data-es="Hyperledger Besu no pudo escalar">Hyperledger Besu could not scale</span></td><td class="partial"><span class="status-w">⚠</span> <span data-en="Domestic only" data-pt="Somente doméstico" data-es="Solo doméstico">Domestic only</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="Ethereum Mainnet — global, permissionless" data-pt="Ethereum Mainnet — global, sem permissão" data-es="Ethereum Mainnet — global, sin permisos">Ethereum Mainnet — global, permissionless</span></td></tr>
+        <tr><td data-en="Smart contract programmability" data-pt="Programabilidade de contratos inteligentes" data-es="Programabilidad de contratos inteligentes">Smart contract programmability</td><td class="na"><span class="status-x">✗</span> <span data-en="Dropped early in program" data-pt="Abandonado no início do programa" data-es="Abandonado al inicio del programa">Dropped early in program</span></td><td class="na"><span class="status-x">✗</span> <span data-en="No" data-pt="Não" data-es="No">No</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="Full smart contract suite — 7 deployed contracts + FLAME V5.0" data-pt="Suíte completa de contratos inteligentes — 7 contratos implantados + FLAME V5.0" data-es="Suite completa de contratos inteligentes — 7 contratos desplegados + FLAME V5.0">Full smart contract suite — 7 deployed contracts + FLAME V5.0</span></td></tr>
+        <tr><td data-en="Cross-border settlement" data-pt="Liquidação transfronteiriça" data-es="Liquidación transfronteriza">Cross-border settlement</td><td class="na"><span class="status-x">✗</span> <span data-en="Never reached cross-border phase" data-pt="Nunca chegou à fase transfronteiriça" data-es="Nunca llegó a la fase transfronteriza">Never reached cross-border phase</span></td><td class="na"><span class="status-x">✗</span> <span data-en="Domestic only by design" data-pt="Somente doméstico por design" data-es="Solo doméstico por diseño">Domestic only by design</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="Direct vault-to-vault via Fireblocks — no correspondent banks" data-pt="Direto cofre a cofre via Fireblocks — sem bancos correspondentes" data-es="Directo bóveda a bóveda vía Fireblocks — sin bancos corresponsales">Direct vault-to-vault via Fireblocks — no correspondent banks</span></td></tr>
+        <tr><td data-en="Legal finality of settlement" data-pt="Finalidade jurídica da liquidação" data-es="Finalidad jurídica de la liquidación">Legal finality of settlement</td><td class="na"><span class="status-x">✗</span> <span data-en="No legislative framework established" data-pt="Nenhuma estrutura legislativa estabelecida" data-es="Ningún marco legislativo establecido">No legislative framework established</span></td><td class="partial"><span class="status-w">⚠</span> <span data-en="Batch, not legally final" data-pt="Em lote, não juridicamente final" data-es="Por lotes, no legalmente final">Batch, not legally final</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="UCC §12-104(e) — extinguishment by operation of law · NY operative June 3, 2026" data-pt="UCC §12-104(e) — extinção por operação de lei · NY operacional 3 jun 2026" data-es="UCC §12-104(e) — extinción por operación de ley · NY operativo 3 jun 2026">UCC §12-104(e) — extinguishment by operation of law · NY operative June 3, 2026</span></td></tr>
+        <tr><td data-en="Basel III zero capital charge" data-pt="Basileia III carga de capital zero" data-es="Basilea III carga de capital cero">Basel III zero capital charge</td><td class="na"><span class="status-x">✗</span> <span data-en="N/A — no deployed asset" data-pt="N/A — nenhum ativo implantado" data-es="N/A — ningún activo desplegado">N/A — no deployed asset</span></td><td class="na"><span class="status-x">✗</span> <span data-en="N/A" data-pt="N/A" data-es="N/A">N/A</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="Perfected CER under exclusive §12-105 control = zero additional risk weight" data-pt="CER perfeiçoado sob controle exclusivo §12-105 = zero peso de risco adicional" data-es="CER perfeccionado bajo control exclusivo §12-105 = cero peso de riesgo adicional">Perfected CER under exclusive §12-105 control = zero additional risk weight</span></td></tr>
+        <tr><td data-en="FSIA sovereign immunity" data-pt="Imunidade soberana FSIA" data-es="Inmunidad soberana FSIA">FSIA sovereign immunity</td><td class="na"><span class="status-x">✗</span> <span data-en="Not applicable" data-pt="Não aplicável" data-es="No aplicable">Not applicable</span></td><td class="na"><span class="status-x">✗</span> <span data-en="Not applicable" data-pt="Não aplicável" data-es="No aplicable">Not applicable</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="28 USC §1611(b)(1) — BCB assets immune from attachment upon transfer" data-pt="28 USC §1611(b)(1) — ativos do BCB imunes de penhora após a transferência" data-es="28 USC §1611(b)(1) — activos del BCB inmunes de embargo tras la transferencia">28 USC §1611(b)(1) — BCB assets immune from attachment upon transfer</span></td></tr>
+        <tr><td data-en="Resolution 561 compliance" data-pt="Conformidade com a Resolução 561" data-es="Cumplimiento de la Resolución 561">Resolution 561 compliance</td><td class="na"><span class="status-x">✗</span> <span data-en="N/A — program paused" data-pt="N/A — programa pausado" data-es="N/A — programa pausado">N/A — program paused</span></td><td class="partial"><span class="status-w">⚠</span> <span data-en="Domestic — not affected" data-pt="Doméstico — não afetado" data-es="Doméstico — no afectado">Domestic — not affected</span></td><td class="delivered"><span class="status-c">✓</span> <span data-en="No stablecoin — UCC Article 12 CER transfer — Resolution 561 does not reach this category" data-pt="Sem stablecoin — transferência CER do Artigo 12 da UCC — Resolução 561 não alcança esta categoria" data-es="Sin stablecoin — transferencia CER del Artículo 12 de la UCC — Resolución 561 no alcanza esta categoría">No stablecoin — UCC Article 12 CER transfer — Resolution 561 does not reach this category</span></td></tr>
+        <tr><td data-en="Cost to BCB" data-pt="Custo para o BCB" data-es="Costo para el BCB">Cost to BCB</td><td class="na" data-en="R$ 3.5B+ (estimated)" data-pt="R$ 3,5B+ (estimado)" data-es="R$ 3.5B+ (estimado)">R$ 3.5B+ (estimated)</td><td class="na" data-en="R$ 2B+ (estimated)" data-pt="R$ 2B+ (estimado)" data-es="R$ 2B+ (estimado)">R$ 2B+ (estimated)</td><td class="delivered" data-en="Zero — already built and funded" data-pt="Zero — já construído e financiado" data-es="Cero — ya construido y financiado">Zero — already built and funded</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<div class="gold-div"><div class="gold-div-line"></div></div>
+
+<!-- SECTION 3 — THE FOUR LAYERS -->
+<div class="sec" id="s3">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-tag">§ 3</span><span class="sec-cat" data-en="Architecture" data-pt="Arquitetura" data-es="Arquitectura">Architecture</span></div>
+  <h2 class="sec-title" data-en="The Turnkey Solution — Four Deployed Layers" data-pt="A Solução Pronta para Uso — Quatro Camadas Implantadas" data-es="La Solución Llave en Mano — Cuatro Capas Desplegadas">The Turnkey Solution — Four Deployed Layers</h2>
+  <p class="sec-lead" data-en="FLAME Protocol is not a proposal. It is not a pilot program. Every layer described below is already deployed, already funded, and already operational on Ethereum Mainnet. The BCB does not need to build anything. It needs only to connect." data-pt="O FLAME Protocol não é uma proposta. Não é um programa piloto. Cada camada descrita abaixo já está implantada, já financiada e já operacional na Ethereum Mainnet. O BCB não precisa construir nada. Precisa apenas se conectar." data-es="FLAME Protocol no es una propuesta. No es un programa piloto. Cada capa descrita a continuación ya está desplegada, ya financiada y ya operacional en Ethereum Mainnet. El BCB no necesita construir nada. Solo necesita conectarse.">FLAME Protocol is not a proposal. It is not a pilot program. Every layer described below is already deployed, already funded, and already operational on Ethereum Mainnet. The BCB does not need to build anything. It needs only to connect.</p>
+
+  <!-- Layer 1 -->
+  <div class="layer">
+    <div class="layer-head">
+      <div class="ln">1</div>
+      <div>
+        <div class="layer-title" data-en="Legal Framework — Perfection Under UCC Article 12" data-pt="Quadro Jurídico — Perfeição Sob o Artigo 12 da UCC" data-es="Marco Jurídico — Perfección Bajo el Artículo 12 de la UCC">Legal Framework — Perfection Under UCC Article 12</div>
+        <div class="layer-sub" data-en="Control perfected October 15, 2025 · NY operative June 3, 2026" data-pt="Controle perfeiçoado 15 de outubro de 2025 · NY operacional 3 de junho de 2026" data-es="Control perfeccionado 15 de octubre de 2025 · NY operativo 3 de junio de 2026">Control perfected October 15, 2025 · NY operative June 3, 2026</div>
+      </div>
+      <span class="layer-badge" data-en="Perfected" data-pt="Perfeiçoado" data-es="Perfeccionado">Perfected</span>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc" data-en="The asset transferred to BCB qualifies as a Controllable Electronic Record under UCC Article 12. Upon receipt, BCB automatically becomes a Qualifying Purchaser — the highest grade of digital asset holder under US commercial law. All prior property claims are extinguished by operation of law at the moment of transfer. No court order required. No filing required." data-pt="O ativo transferido ao BCB se qualifica como Registro Eletrônico Controlável sob o Artigo 12 da UCC. Ao receber, o BCB torna-se automaticamente um Comprador Qualificado — a mais alta categoria de detentor de ativo digital sob a lei comercial americana. Todas as reivindicações de propriedade anteriores são extintas por operação de lei no momento da transferência. Nenhuma ordem judicial necessária. Nenhum registro necessário." data-es="El activo transferido al BCB califica como Registro Electrónico Controlable bajo el Artículo 12 de la UCC. Al recibirlo, el BCB se convierte automáticamente en un Comprador Calificado — la más alta categoría de titular de activos digitales bajo la ley comercial estadounidense. Todas las reclamaciones de propiedad anteriores se extinguen por operación de ley en el momento de la transferencia. No se requiere orden judicial. No se requiere registro.">The asset transferred to BCB qualifies as a Controllable Electronic Record under UCC Article 12. Upon receipt, BCB automatically becomes a Qualifying Purchaser — the highest grade of digital asset holder under US commercial law. All prior property claims are extinguished by operation of law at the moment of transfer. No court order required. No filing required.</p>
+      <div class="comp-rows">
+        <div class="cr"><div class="cr-key" data-en="Control Standard" data-pt="Padrão de Controle" data-es="Estándar de Control">Control Standard</div><div class="cr-val" data-en="Exclusive, binary control under UCC §12-105 — three prongs satisfied simultaneously by cold storage private keys. Deterministic. Verifiable on-chain." data-pt="Controle exclusivo e binário sob UCC §12-105 — três critérios satisfeitos simultaneamente por chaves privadas de armazenamento a frio. Determinístico. Verificável on-chain." data-es="Control exclusivo y binario bajo UCC §12-105 — tres criterios satisfechos simultáneamente por claves privadas de almacenamiento en frío. Determinístico. Verificable on-chain.">Exclusive, binary control under UCC §12-105 — three prongs satisfied simultaneously by cold storage private keys. Deterministic. Verifiable on-chain.</div></div>
+        <div class="cr"><div class="cr-key" data-en="Extinguishment" data-pt="Extinção" data-es="Extinción">Extinguishment</div><div class="cr-val" data-en="UCC §12-104(e) — qualifying purchaser takes CER free of all prior property claims. Not subordinated — extinguished. Automatic upon transfer." data-pt="UCC §12-104(e) — comprador qualificado recebe CER livre de todas as reivindicações de propriedade anteriores. Não subordinado — extinto. Automático na transferência." data-es="UCC §12-104(e) — el comprador calificado recibe el CER libre de todas las reclamaciones de propiedad anteriores. No subordinado — extinguido. Automático en la transferencia.">UCC §12-104(e) — qualifying purchaser takes CER free of all prior property claims. Not subordinated — extinguished. Automatic upon transfer.</div></div>
+        <div class="cr"><div class="cr-key" data-en="NY Operative Date" data-pt="Data Operacional NY" data-es="Fecha Operativa NY">NY Operative Date</div><div class="cr-val" data-en="June 3, 2026 — UCC Article 12 fully enforceable for all New York-governed instruments. Control obtained before this date is retroactively protected. Genesis Block 23,878,199 is October 15, 2025 — seven months prior." data-pt="3 de junho de 2026 — UCC Artigo 12 plenamente aplicável para todos os instrumentos regidos por Nova York. O controle obtido antes desta data é retroativamente protegido. O Bloco Gênese 23.878.199 é 15 de outubro de 2025 — sete meses antes." data-es="3 de junio de 2026 — UCC Artículo 12 plenamente ejecutable para todos los instrumentos regidos por Nueva York. El control obtenido antes de esta fecha está retroactivamente protegido. El Bloque Génesis 23.878.199 es el 15 de octubre de 2025 — siete meses antes.">June 3, 2026 — UCC Article 12 fully enforceable for all New York-governed instruments. Control obtained before this date is retroactively protected. Genesis Block 23,878,199 is October 15, 2025 — seven months prior.</div></div>
+        <div class="cr"><div class="cr-key" data-en="FSIA Immunity" data-pt="Imunidade FSIA" data-es="Inmunidad FSIA">FSIA Immunity</div><div class="cr-val" data-en="28 USC §1611(b)(1) — foreign central bank assets held for its own account are immune from attachment and execution. Upon BCB receipt, the asset is absolutely protected under US federal law." data-pt="28 USC §1611(b)(1) — ativos de bancos centrais estrangeiros mantidos em conta própria são imunes de penhora e execução. Após o recebimento pelo BCB, o ativo é absolutamente protegido sob a lei federal americana." data-es="28 USC §1611(b)(1) — los activos de bancos centrales extranjeros mantenidos por cuenta propia son inmunes de embargo y ejecución. Una vez recibido por el BCB, el activo está absolutamente protegido bajo la ley federal estadounidense.">28 USC §1611(b)(1) — foreign central bank assets held for its own account are immune from attachment and execution. Upon BCB receipt, the asset is absolutely protected under US federal law.</div></div>
+      </div>
+      <div class="benefit">
+        <div class="b-label" data-en="What This Means for Brazil" data-pt="O Que Isso Significa para o Brasil" data-es="Lo Que Esto Significa para Brasil">What This Means for Brazil</div>
+        <p class="b-text" data-en="The asset BCB receives will be immune from any prior claims — tax liens, judgments, garnishments, foreign attachment. No other G20 central bank has this protection on a digital asset. It is the result of seven years of legal engineering that cannot be replicated from scratch in any reasonable timeframe." data-pt="O ativo que o BCB recebe será imune a quaisquer reivindicações anteriores — penhoras fiscais, sentenças, arrestos, penhoras estrangeiras. Nenhum outro banco central do G20 tem essa proteção em um ativo digital. É o resultado de sete anos de engenharia jurídica que não pode ser replicada do zero em nenhum prazo razoável." data-es="El activo que el BCB recibe estará inmune a cualquier reclamación anterior — embargos fiscales, sentencias, retenciones, embargos extranjeros. Ningún otro banco central del G20 tiene esta protección sobre un activo digital. Es el resultado de siete años de ingeniería jurídica que no puede replicarse desde cero en ningún plazo razonable.">The asset BCB receives will be immune from any prior claims — tax liens, judgments, garnishments, foreign attachment. No other G20 central bank has this protection on a digital asset. It is the result of seven years of legal engineering that cannot be replicated from scratch in any reasonable timeframe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 2 -->
+  <div class="layer">
+    <div class="layer-head">
+      <div class="ln">2</div>
+      <div>
+        <div class="layer-title" data-en="Technical Infrastructure — Already Deployed on Ethereum Mainnet" data-pt="Infraestrutura Técnica — Já Implantada na Ethereum Mainnet" data-es="Infraestructura Técnica — Ya Desplegada en Ethereum Mainnet">Technical Infrastructure — Already Deployed on Ethereum Mainnet</div>
+        <div class="layer-sub" data-en="7 verified contracts · FLAME V5.0 suite · Fireblocks institutional custody" data-pt="7 contratos verificados · Suíte FLAME V5.0 · Custódia institucional Fireblocks" data-es="7 contratos verificados · Suite FLAME V5.0 · Custodia institucional Fireblocks">7 verified contracts · FLAME V5.0 suite · Fireblocks institutional custody</div>
+      </div>
+      <span class="layer-badge" data-en="Live on Mainnet" data-pt="Ao Vivo na Mainnet" data-es="En Vivo en Mainnet">Live on Mainnet</span>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc" data-en="Every contract in the FLAME Protocol stack is deployed and operational on Ethereum Mainnet. The infrastructure that Drex was attempting to build — private, scalable, programmable, cross-border settlement with legal finality — is already running. Below are the key deployed addresses. All are publicly verifiable on etherscan.io without credentials." data-pt="Todos os contratos na pilha do FLAME Protocol estão implantados e operacionais na Ethereum Mainnet. A infraestrutura que o Drex estava tentando construir — liquidação privada, escalável, programável e transfronteiriça com finalidade jurídica — já está funcionando. Abaixo estão os principais endereços implantados. Todos são verificáveis publicamente em etherscan.io sem credenciais." data-es="Todos los contratos en la pila de FLAME Protocol están desplegados y operacionales en Ethereum Mainnet. La infraestructura que Drex intentaba construir — liquidación privada, escalable, programable y transfronteriza con finalidad jurídica — ya está funcionando. A continuación se muestran las principales direcciones desplegadas. Todas son verificables públicamente en etherscan.io sin credenciales.">Every contract in the FLAME Protocol stack is deployed and operational on Ethereum Mainnet. The infrastructure that Drex was attempting to build — private, scalable, programmable, cross-border settlement with legal finality — is already running. Below are the key deployed addresses. All are publicly verifiable on etherscan.io without credentials.</p>
+      <div class="comp-rows">
+        <div class="cr"><div class="cr-key">Electronic Trust Registry</div><div class="cr-val"><code>0xCC8598B02BB753b0A557811a99622b33C73692cF</code><br><span data-en="Core CER governing instrument · Genesis Block 23,878,199 · October 15, 2025 · FLAME Credit (FLAMEC)" data-pt="Instrumento regulador CER principal · Bloco Gênese 23.878.199 · 15 de outubro de 2025 · FLAME Credit (FLAMEC)" data-es="Instrumento rector CER principal · Bloque Génesis 23.878.199 · 15 de octubre de 2025 · FLAME Credit (FLAMEC)">Core CER governing instrument · Genesis Block 23,878,199 · October 15, 2025 · FLAME Credit (FLAMEC)</span></div></div>
+        <div class="cr"><div class="cr-key" data-en="Settlement Proxy (Verified)" data-pt="Settlement Proxy (Verificado)" data-es="Settlement Proxy (Verificado)">Settlement Proxy (Verified)</div><div class="cr-val"><code>0x16ddD72514e05603c6c044513E382Dd4DCD42d71</code><br><span data-en="UNIT_PRICE = $4,173.00 · bytecode-immutable · verified source code on Etherscan · Read Contract function 27" data-pt="UNIT_PRICE = $4.173,00 · bytecode-imutável · código fonte verificado no Etherscan · função Read Contract 27" data-es="UNIT_PRICE = $4.173,00 · bytecode-inmutable · código fuente verificado en Etherscan · función Read Contract 27">UNIT_PRICE = $4,173.00 · bytecode-immutable · verified source code on Etherscan · Read Contract function 27</span></div></div>
+        <div class="cr"><div class="cr-key" data-en="Article 12 Forced Transfer" data-pt="Transferência Forçada Artigo 12" data-es="Transferencia Forzosa Artículo 12">Article 12 Forced Transfer</div><div class="cr-val"><code>0x332daD374FBc2d8419444363cdbF5f0140907bB7</code><br><span data-en="UCC §12-105 enforcement mechanism — atomic settlement execution" data-pt="Mecanismo de execução UCC §12-105 — execução de liquidação atômica" data-es="Mecanismo de ejecución UCC §12-105 — ejecución de liquidación atómica">UCC §12-105 enforcement mechanism — atomic settlement execution</span></div></div>
+        <div class="cr"><div class="cr-key">Aeon USDT (aUSDT)</div><div class="cr-val"><code>0x95b07538c0042D4D8de79b7a336071eb1cBA5453</code><br><span data-en="Active settlement token · Vault B · 10,000,000,000 units · $1.00 USD parity" data-pt="Token de liquidação ativo · Cofre B · 10.000.000.000 unidades · $1,00 USD de paridade" data-es="Token de liquidación activo · Bóveda B · 10.000.000.000 unidades · $1.00 USD de paridad">Active settlement token · Vault B · 10,000,000,000 units · $1.00 USD parity</span></div></div>
+        <div class="cr"><div class="cr-key" data-en="Custody" data-pt="Custódia" data-es="Custodia">Custody</div><div class="cr-val" data-en="Fireblocks Trust Company — NYDFS regulated — MPC cold storage — 5 segregated vaults — $41.73 trillion total position — bankruptcy-remote" data-pt="Fireblocks Trust Company — regulada pela NYDFS — armazenamento a frio MPC — 5 cofres segregados — posição total de $41,73 trilhões — remoto à falência" data-es="Fireblocks Trust Company — regulada por NYDFS — almacenamiento en frío MPC — 5 bóvedas segregadas — posición total de $41,73 billones — remoto a quiebra">Fireblocks Trust Company — NYDFS regulated — MPC cold storage — 5 segregated vaults — $41.73 trillion total position — bankruptcy-remote</div></div>
+      </div>
+      <div class="benefit">
+        <div class="b-label" data-en="What This Means for Brazil" data-pt="O Que Isso Significa para o Brasil" data-es="Lo Que Esto Significa para Brasil">What This Means for Brazil</div>
+        <p class="b-text" data-en="You do not need to build anything. The private blockchain Drex tried to create, the scalability Hyperledger Besu could not achieve, the programmability that was dropped from the program — it is all already live. Brazil's contribution is a Fireblocks vault address and a transfer instruction." data-pt="Você não precisa construir nada. A blockchain privada que o Drex tentou criar, a escalabilidade que o Hyperledger Besu não conseguiu alcançar, a programabilidade que foi abandonada do programa — tudo já está ao vivo. A contribuição do Brasil é um endereço de cofre Fireblocks e uma instrução de transferência." data-es="No necesita construir nada. La blockchain privada que Drex intentó crear, la escalabilidad que Hyperledger Besu no pudo lograr, la programabilidad que fue abandonada del programa — todo ya está en vivo. La contribución de Brasil es una dirección de bóveda Fireblocks y una instrucción de transferencia.">You do not need to build anything. The private blockchain Drex tried to create, the scalability Hyperledger Besu could not achieve, the programmability that was dropped from the program — it is all already live. Brazil's contribution is a Fireblocks vault address and a transfer instruction.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 3 -->
+  <div class="layer">
+    <div class="layer-head">
+      <div class="ln">3</div>
+      <div>
+        <div class="layer-title" data-en="Cross-Border Settlement — The New Global Rail" data-pt="Liquidação Transfronteiriça — O Novo Trilho Global" data-es="Liquidación Transfronteriza — El Nuevo Carril Global">Cross-Border Settlement — The New Global Rail</div>
+        <div class="layer-sub" data-en="Direct vault-to-vault · No correspondent banks · No stablecoin · No SWIFT · Seconds" data-pt="Direto cofre a cofre · Sem bancos correspondentes · Sem stablecoin · Sem SWIFT · Segundos" data-es="Directo bóveda a bóveda · Sin bancos corresponsales · Sin stablecoin · Sin SWIFT · Segundos">Direct vault-to-vault · No correspondent banks · No stablecoin · No SWIFT · Seconds</div>
+      </div>
+      <span class="layer-badge" data-en="Operational" data-pt="Operacional" data-es="Operacional">Operational</span>
+    </div>
+    <div class="layer-body">
+      <div class="comp-rows">
+        <div class="cr"><div class="cr-key" data-en="Settlement time" data-pt="Tempo de liquidação" data-es="Tiempo de liquidación">Settlement time</div><div class="cr-val" data-en="Seconds — Ethereum block finality (~12 sec). Fireblocks MPC signing adds milliseconds. Compare: SWIFT 1-5 days, Fedwire same-day only." data-pt="Segundos — finalidade do bloco Ethereum (~12 seg). A assinatura MPC do Fireblocks adiciona milissegundos. Compare: SWIFT 1-5 dias, Fedwire somente no mesmo dia." data-es="Segundos — finalidad del bloque Ethereum (~12 seg). La firma MPC de Fireblocks agrega milisegundos. Compare: SWIFT 1-5 días, Fedwire solo el mismo día.">Seconds — Ethereum block finality (~12 sec). Fireblocks MPC signing adds milliseconds. Compare: SWIFT 1-5 days, Fedwire same-day only.</div></div>
+        <div class="cr"><div class="cr-key" data-en="Correspondent banks" data-pt="Bancos correspondentes" data-es="Bancos corresponsales">Correspondent banks</div><div class="cr-val" data-en="None. Direct vault-to-vault via Fireblocks. Eliminates multi-hop correspondent chain, nostro/vostro accounts, and cut-off time dependencies." data-pt="Nenhum. Direto cofre a cofre via Fireblocks. Elimina a cadeia de correspondentes de múltiplos saltos, contas nostro/vostro e dependências de horário de corte." data-es="Ninguno. Directo bóveda a bóveda vía Fireblocks. Elimina la cadena de corresponsales de múltiples saltos, cuentas nostro/vostro y dependencias de horario de corte.">None. Direct vault-to-vault via Fireblocks. Eliminates multi-hop correspondent chain, nostro/vostro accounts, and cut-off time dependencies.</div></div>
+        <div class="cr"><div class="cr-key" data-en="Stablecoin exposure" data-pt="Exposição a stablecoin" data-es="Exposición a stablecoin">Stablecoin exposure</div><div class="cr-val" data-en="None. The transfer is a CER-to-CER vault transfer — no stablecoin conversion at any stage. Resolution 561 compliant by design." data-pt="Nenhuma. A transferência é uma transferência de cofre CER para CER — sem conversão de stablecoin em nenhuma etapa. Conforme com a Resolução 561 por design." data-es="Ninguna. La transferencia es una transferencia de bóveda CER a CER — sin conversión de stablecoin en ninguna etapa. Compatible con la Resolución 561 por diseño.">None. The transfer is a CER-to-CER vault transfer — no stablecoin conversion at any stage. Resolution 561 compliant by design.</div></div>
+        <div class="cr"><div class="cr-key" data-en="Basel III capital charge" data-pt="Encargo de capital Basileia III" data-es="Cargo de capital Basilea III">Basel III capital charge</div><div class="cr-val" data-en="Zero additional risk weight. USDT: 250% risk weight. Bitcoin: 1,250% risk weight. Perfected CER under exclusive §12-105 control: zero — not a crypto asset for Basel purposes." data-pt="Zero de peso de risco adicional. USDT: peso de risco de 250%. Bitcoin: peso de risco de 1.250%. CER perfeiçoado sob controle exclusivo §12-105: zero — não é um criptoativo para fins de Basileia." data-es="Cero peso de riesgo adicional. USDT: 250% peso de riesgo. Bitcoin: 1.250% peso de riesgo. CER perfeccionado bajo control exclusivo §12-105: cero — no es un criptoactivo para fines de Basilea.">Zero additional risk weight. USDT: 250% risk weight. Bitcoin: 1,250% risk weight. Perfected CER under exclusive §12-105 control: zero — not a crypto asset for Basel purposes.</div></div>
+      </div>
+      <div class="benefit">
+        <div class="b-label" data-en="Brazil's Strategic Position" data-pt="Posição Estratégica do Brasil" data-es="Posición Estratégica de Brasil">Brazil's Strategic Position</div>
+        <p class="b-text" data-en="Once BCB holds the perfected CER as qualifying purchaser, every counterparty in the Americas that wants to avoid the Federal Reserve wire, avoid stablecoin bans, and access Article 12 qualified purchaser protection will route through Brazil. Resolution 561 — which appears to constrain — becomes a competitive moat. Brazil enforces it against others while offering the only compliant path to treaty partners through FLAME Protocol." data-pt="Uma vez que o BCB detém o CER perfeiçoado como comprador qualificado, cada contraparte nas Américas que queira evitar a transferência do Federal Reserve, evitar proibições de stablecoin e acessar a proteção do comprador qualificado do Artigo 12 passará pelo Brasil. A Resolução 561 — que parece restringir — torna-se uma vantagem competitiva. O Brasil a aplica contra outros enquanto oferece o único caminho compatível para parceiros do tratado por meio do FLAME Protocol." data-es="Una vez que el BCB posee el CER perfeccionado como comprador calificado, cada contraparte en las Américas que quiera evitar la transferencia del Federal Reserve, evitar las prohibiciones de stablecoins y acceder a la protección del comprador calificado del Artículo 12 pasará por Brasil. La Resolución 561 — que parece restringir — se convierte en una ventaja competitiva. Brasil la aplica contra otros mientras ofrece el único camino compatible para socios del tratado a través de FLAME Protocol.">Once BCB holds the perfected CER as qualifying purchaser, every counterparty in the Americas that wants to avoid the Federal Reserve wire, avoid stablecoin bans, and access Article 12 qualified purchaser protection will route through Brazil. Resolution 561 — which appears to constrain — becomes a competitive moat. Brazil enforces it against others while offering the only compliant path to treaty partners through FLAME Protocol.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="gold-div"><div class="gold-div-line"></div></div>
+
+<!-- SECTION 4 — API INTEGRATION -->
+<div class="sec" id="s4">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-tag">§ 4</span><span class="sec-cat" data-en="Integration" data-pt="Integração" data-es="Integración">Integration</span></div>
+  <h2 class="sec-title" data-en="API Integration — Days, Not Months" data-pt="Integração via API — Dias, Não Meses" data-es="Integración vía API — Días, No Meses">API Integration — Days, Not Months</h2>
+  <p class="sec-lead" data-en="The BCB does not need to rebuild its technical infrastructure to access FLAME Protocol. The integration is a REST API connection to an already-running settlement system. If BCB already has a Fireblocks vault — or opens one, which takes under 24 hours through Fireblocks' São Paulo office — integration is days." data-pt="O BCB não precisa reconstruir sua infraestrutura técnica para acessar o FLAME Protocol. A integração é uma conexão REST API a um sistema de liquidação já em funcionamento. Se o BCB já tem um cofre Fireblocks — ou abre um, o que leva menos de 24 horas pelo escritório do Fireblocks em São Paulo — a integração leva dias." data-es="El BCB no necesita reconstruir su infraestructura técnica para acceder a FLAME Protocol. La integración es una conexión REST API a un sistema de liquidación ya en funcionamiento. Si el BCB ya tiene una bóveda Fireblocks — o abre una, lo que toma menos de 24 horas a través de la oficina de Fireblocks en São Paulo — la integración toma días.">The BCB does not need to rebuild its technical infrastructure to access FLAME Protocol. The integration is a REST API connection to an already-running settlement system. If BCB already has a Fireblocks vault — or opens one, which takes under 24 hours through Fireblocks' São Paulo office — integration is days.</p>
+
+  <div class="api-steps">
+    <div class="api-step">
+      <div class="as-num">1</div>
+      <div class="as-title" data-en="Vault Address" data-pt="Endereço do Cofre" data-es="Dirección de Bóveda">Vault Address</div>
+      <p class="as-text" data-en="BCB provides its Fireblocks vault address. Existing vault or new vault opened through Fireblocks São Paulo." data-pt="O BCB fornece o endereço do seu cofre Fireblocks. Cofre existente ou novo cofre aberto pelo Fireblocks São Paulo." data-es="El BCB proporciona su dirección de bóveda Fireblocks. Bóveda existente o nueva bóveda abierta a través de Fireblocks São Paulo.">BCB provides its Fireblocks vault address. Existing vault or new vault opened through Fireblocks São Paulo.</p>
+    </div>
+    <div class="api-step">
+      <div class="as-num">2</div>
+      <div class="as-title" data-en="Transfer Executes" data-pt="Transferência Executa" data-es="Transferencia Ejecuta">Transfer Executes</div>
+      <p class="as-text" data-en="Vault-to-vault. Fireblocks MPC signing. Seconds to finality. No wire. No stablecoin. No Federal Reserve. No correspondent bank." data-pt="Cofre a cofre. Assinatura MPC Fireblocks. Segundos para finalidade. Sem fio. Sem stablecoin. Sem Federal Reserve. Sem banco correspondente." data-es="Bóveda a bóveda. Firma MPC Fireblocks. Segundos para finalidad. Sin transferencia bancaria. Sin stablecoin. Sin Federal Reserve. Sin banco corresponsal.">Vault-to-vault. Fireblocks MPC signing. Seconds to finality. No wire. No stablecoin. No Federal Reserve. No correspondent bank.</p>
+    </div>
+    <div class="api-step">
+      <div class="as-num">3</div>
+      <div class="as-title" data-en="Qualified Purchaser" data-pt="Comprador Qualificado" data-es="Comprador Calificado">Qualified Purchaser</div>
+      <p class="as-text" data-en="BCB automatically acquires qualifying purchaser status under UCC §12-104. All prior claims extinguished. FSIA immunity attaches." data-pt="O BCB adquire automaticamente o status de comprador qualificado sob UCC §12-104. Todas as reivindicações anteriores extintas. Imunidade FSIA é aplicada." data-es="El BCB adquiere automáticamente el estatus de comprador calificado bajo UCC §12-104. Todas las reclamaciones anteriores extinguidas. La inmunidad FSIA se aplica.">BCB automatically acquires qualifying purchaser status under UCC §12-104. All prior claims extinguished. FSIA immunity attaches.</p>
+    </div>
+    <div class="api-step">
+      <div class="as-num">4</div>
+      <div class="as-title" data-en="API Access" data-pt="Acesso à API" data-es="Acceso a la API">API Access</div>
+      <p class="as-text" data-en="Settlement initiation, balance verification, transaction finality confirmation, P.Verify proofs, and compliance reporting — all via REST API." data-pt="Iniciação de liquidação, verificação de saldo, confirmação de finalidade de transação, provas P.Verify e relatórios de conformidade — tudo via REST API." data-es="Iniciación de liquidación, verificación de saldo, confirmación de finalidad de transacción, pruebas P.Verify e informes de cumplimiento — todo vía REST API.">Settlement initiation, balance verification, transaction finality confirmation, P.Verify proofs, and compliance reporting — all via REST API.</p>
+    </div>
+    <div class="api-step">
+      <div class="as-num">5</div>
+      <div class="as-title" data-en="Brazil as Hub" data-pt="Brasil como Hub" data-es="Brasil como Hub">Brazil as Hub</div>
+      <p class="as-text" data-en="BCB becomes the anchor point for cross-border settlement in the Western Hemisphere. Every counterparty routes through Brazil's rail." data-pt="O BCB torna-se o ponto de ancoragem para liquidação transfronteiriça no Hemisfério Ocidental. Cada contraparte passa pelo trilho do Brasil." data-es="El BCB se convierte en el punto de anclaje para la liquidación transfronteriza en el Hemisferio Occidental. Cada contraparte pasa por el carril de Brasil.">BCB becomes the anchor point for cross-border settlement in the Western Hemisphere. Every counterparty routes through Brazil's rail.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="gold-div"><div class="gold-div-line"></div></div>
+
+<!-- SECTION 5 — TIMELINE -->
+<div class="sec" id="s5">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-tag">§ 5</span><span class="sec-cat" data-en="Timeline" data-pt="Cronograma" data-es="Cronograma">Timeline</span></div>
+  <h2 class="sec-title" data-en="Critical Dates — The Window Is Days" data-pt="Datas Críticas — A Janela São Dias" data-es="Fechas Críticas — La Ventana Es de Días">Critical Dates — The Window Is Days</h2>
+  <p class="sec-lead" data-en="Two dates govern this transaction. Both favor early action. Both have passed or are imminent. The combination creates a narrow window of first-mover advantage that no other G20 central bank has yet claimed." data-pt="Duas datas regem esta transação. Ambas favorecem ação antecipada. Ambas passaram ou são iminentes. A combinação cria uma janela estreita de vantagem de primeiro movimento que nenhum outro banco central do G20 ainda reivindicou." data-es="Dos fechas rigen esta transacción. Ambas favorecen la acción temprana. Ambas han pasado o son inminentes. La combinación crea una ventana estrecha de ventaja de primer movimiento que ningún otro banco central del G20 ha reclamado aún.">Two dates govern this transaction. Both favor early action. Both have passed or are imminent. The combination creates a narrow window of first-mover advantage that no other G20 central bank has yet claimed.</p>
+
+  <div class="timeline-horiz">
+    <div class="th-item">
+      <div class="th-date">October 15, 2025</div>
+      <div class="th-title" data-en="Genesis Block — Control Perfected" data-pt="Bloco Gênese — Controle Perfeiçoado" data-es="Bloque Génesis — Control Perfeccionado">Genesis Block — Control Perfected</div>
+      <p class="th-text" data-en="ETR deployed at Block 23,878,199. Control perfected under §12-105. Qualifying purchaser status established. Seven months ahead of NY operative date." data-pt="ETR implantado no Bloco 23.878.199. Controle perfeiçoado sob §12-105. Status de comprador qualificado estabelecido. Sete meses antes da data operacional de NY." data-es="ETR desplegado en el Bloque 23.878.199. Control perfeccionado bajo §12-105. Estatus de comprador calificado establecido. Siete meses antes de la fecha operativa de NY.">ETR deployed at Block 23,878,199. Control perfected under §12-105. Qualifying purchaser status established. Seven months ahead of NY operative date.</p>
+    </div>
+    <div class="th-item urgent">
+      <div class="th-date">June 3, 2026</div>
+      <div class="th-title" data-en="New York Operative Date — UCC Article 12" data-pt="Data Operacional de Nova York — UCC Artigo 12" data-es="Fecha Operativa de Nueva York — UCC Artículo 12">New York Operative Date — UCC Article 12</div>
+      <p class="th-text" data-en="UCC Article 12 fully enforceable for all NY-governed instruments. Rights obtained before this date are retroactively protected. BCB qualifying purchaser status becomes internationally enforceable." data-pt="UCC Artigo 12 plenamente aplicável para todos os instrumentos regidos por NY. Os direitos obtidos antes desta data são retroativamente protegidos. O status de comprador qualificado do BCB torna-se internacionalmente aplicável." data-es="UCC Artículo 12 plenamente ejecutable para todos los instrumentos regidos por NY. Los derechos obtenidos antes de esta fecha están retroactivamente protegidos. El estatus de comprador calificado del BCB se vuelve internacionalmente ejecutable.">UCC Article 12 fully enforceable for all NY-governed instruments. Rights obtained before this date are retroactively protected. BCB qualifying purchaser status becomes internationally enforceable.</p>
+    </div>
+    <div class="th-item urgent">
+      <div class="th-date">October 1, 2026</div>
+      <div class="th-title" data-en="Resolution 561 Effective" data-pt="Resolução 561 em Vigor" data-es="Resolución 561 en Vigor">Resolution 561 Effective</div>
+      <p class="th-text" data-en="Stablecoin settlement fully prohibited for regulated eFX. The direct CER vault-to-vault transfer — already designed for compliance — becomes the only lawful institutional path. Every competitor faces an obstacle that Brazil has already solved." data-pt="Liquidação com stablecoin totalmente proibida para eFX regulamentado. A transferência direta de cofre a cofre de CER — já projetada para conformidade — torna-se o único caminho institucional lícito. Cada concorrente enfrenta um obstáculo que o Brasil já resolveu." data-es="Liquidación con stablecoin totalmente prohibida para eFX regulado. La transferencia directa de bóveda a bóveda de CER — ya diseñada para el cumplimiento — se convierte en el único camino institucional lícito. Cada competidor enfrenta un obstáculo que Brasil ya ha resuelto.">Stablecoin settlement fully prohibited for regulated eFX. The direct CER vault-to-vault transfer — already designed for compliance — becomes the only lawful institutional path. Every competitor faces an obstacle that Brazil has already solved.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-in">
+    <div class="cl-rule"></div>
+    <div class="cl-label" data-en="For BCB Leadership" data-pt="Para a Liderança do BCB" data-es="Para el Liderazgo del BCB">For BCB Leadership</div>
+    <p class="cl-text" data-en="Brazil identified every requirement correctly. <strong>The vision was right.</strong> What Drex sought to build — private, scalable, programmable, legally final, cross-border settlement — is already operational. What PIX established domestically, FLAME Protocol extends globally. What Resolution 561 clarified as the only lawful path, FLAME Protocol was designed to be. <strong>The infrastructure Brazil set out to build is already live.</strong> The only question remaining is when Brazil connects to it." data-pt="O Brasil identificou todos os requisitos corretamente. <strong>A visão estava certa.</strong> O que o Drex buscava construir — liquidação privada, escalável, programável, juridicamente final e transfronteiriça — já está operacional. O que o PIX estabeleceu domesticamente, o FLAME Protocol estende globalmente. O que a Resolução 561 esclareceu como o único caminho lícito, o FLAME Protocol foi projetado para ser. <strong>A infraestrutura que o Brasil buscou construir já está viva.</strong> A única questão restante é quando o Brasil se conecta a ela." data-es="Brasil identificó todos los requisitos correctamente. <strong>La visión era correcta.</strong> Lo que Drex buscaba construir — liquidación privada, escalable, programable, legalmente final y transfronteriza — ya está operacional. Lo que PIX estableció domésticamente, FLAME Protocol lo extiende globalmente. Lo que la Resolución 561 aclaró como el único camino lícito, FLAME Protocol fue diseñado para serlo. <strong>La infraestructura que Brasil se propuso construir ya está viva.</strong> La única pregunta restante es cuándo Brasil se conecta a ella.">Brazil identified every requirement correctly. <strong>The vision was right.</strong> What Drex sought to build — private, scalable, programmable, legally final, cross-border settlement — is already operational. What PIX established domestically, FLAME Protocol extends globally. What Resolution 561 clarified as the only lawful path, FLAME Protocol was designed to be. <strong>The infrastructure Brazil set out to build is already live.</strong> The only question remaining is when Brazil connects to it.</p>
+    <p class="cl-sub" data-en="Provide the BCB Fireblocks vault address. The transfer executes vault-to-vault. No wire. No stablecoin. No Federal Reserve. No Basel penalty. Seconds to finality. This conversation ends with a vault address or it ends without one. The window is days." data-pt="Forneça o endereço do cofre Fireblocks do BCB. A transferência é executada cofre a cofre. Sem fio. Sem stablecoin. Sem Federal Reserve. Sem penalidade de Basileia. Segundos para finalidade. Esta conversa termina com um endereço de cofre ou termina sem um. A janela são dias." data-es="Proporcione la dirección de la bóveda Fireblocks del BCB. La transferencia se ejecuta bóveda a bóveda. Sin transferencia bancaria. Sin stablecoin. Sin Federal Reserve. Sin penalización de Basilea. Segundos para la finalidad. Esta conversación termina con una dirección de bóveda o termina sin una. La ventana es de días.">Provide the BCB Fireblocks vault address. The transfer executes vault-to-vault. No wire. No stablecoin. No Federal Reserve. No Basel penalty. Seconds to finality. This conversation ends with a vault address or it ends without one. The window is days.</p>
+  </div>
+</div>
+
+<footer>
+  <strong>FLAME Protocol</strong> · Electronic Trust Registry · 0xCC8598B02BB753b0A557811a99622b33C73692cF · Genesis Block 23,878,199 · October 15, 2025<br>
+  GB Dynamics, Inc. · Equisource Group, LLC · Thoroughbred LLC (Tribal Government Entity) · Fireblocks Trust Company (Custodian)
+</footer>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    if(el.querySelector('[data-en]'))return;
+    var v=el.getAttribute('data-'+l)||el.getAttribute('data-en');
+    if(!v)return;
+    if(el.tagName==='INPUT'||el.tagName==='BUTTON'){el.value=v;}else{el.innerHTML=v;}
+  });
+  document.querySelectorAll('.lb').forEach(function(b){b.classList.remove('on')});
+  document.querySelectorAll('.lb').forEach(function(b){
+    if(b.getAttribute('onclick')==="setLang('"+l+"')")b.classList.add('on');
+  });
+  document.documentElement.lang=l;
+}
+</script>
+</body>
+</html>
